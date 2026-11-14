@@ -91,15 +91,18 @@ void Prim(Mat_Graph* G, int start) {
     min = MAX;
     k = -1;
     for (j = 0; j < G->Vertex_num; j++) {
+      // 找到不在生成树中的顶点中权值最小的顶点
       if (lowcost[j] != 0 && lowcost[j] < min) {
         min = lowcost[j];
         k = j;
       }
     }
     if (k != -1) {
+      // 输出生成树的边
       printf("%c - %c : %d\n", G->vexs[closest[k]], G->vexs[k],
              G->arcs[closest[k]][k]);
       lowcost[k] = 0;  // 将顶点k加入生成树
+      // 更新其他顶点到生成树的最小权值
       for (j = 0; j < G->Vertex_num; j++) {
         if (G->arcs[k][j] < lowcost[j]) {
           lowcost[j] = G->arcs[k][j];
